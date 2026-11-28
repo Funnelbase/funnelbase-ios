@@ -18,11 +18,13 @@ options:
   generateEmptyDirectories: false
 
 packages:
-  # The SDK as a local package, the repo root this demo sits in — by path, so an edit to the SDK
-  # is picked up by the next build with nothing to tag or resolve. An app outside this repo adds
-  # https://github.com/Funnelbase/funnelbase-ios by URL instead.
+  # The released SDK, by URL and version, exactly as a customer's app adds it — so the demo proves
+  # what is actually installed. Raise `from:` after each release (RELEASING.md). To try an
+  # unreleased change to the SDK, open TradeDemoLocalSdk.xcworkspace instead: it holds the repo
+  # root as a local package, which Xcode puts in place of this one (docs/demo-app.md).
   Funnelbase:
-    path: ..
+    url: https://github.com/Funnelbase/funnelbase-ios
+    from: 0.3.0
 
 configFiles:
   Debug: Build.xcconfig

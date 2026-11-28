@@ -36,3 +36,10 @@ jobs:
           xcodebuild -project demo-ios/TradeDemo.xcodeproj -scheme TradeDemo
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO build
+      # And against the source here, so a change that would break the demo at the next release
+      # cannot merge either.
+      - name: demo against the SDK's source
+        run: >
+          xcodebuild -workspace demo-ios/TradeDemoLocalSdk.xcworkspace -scheme TradeDemo
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build

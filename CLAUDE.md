@@ -27,6 +27,8 @@ simulator cannot prove), [docs/push.md](docs/push.md), [docs/demo-app.md](docs/d
 - **Two Apple rules shape push:** buttons come from a category registered by the extension, and
   the extension runs only for a `mutable-content` payload. `xcrun simctl push` ignores
   `mutable-content`, so the extension's work is proven only on a device.
+- **The demo uses the released SDK** (by URL, `from:` in `project.yml`);
+  `demo-ios/TradeDemoLocalSdk.xcworkspace` swaps in the source here for an unreleased change.
 - **The demo's project is generated.** Edit `demo-ios/project.yml`, then `xcodegen generate` in
   `demo-ios/`, and commit the regenerated `.xcodeproj` too.
 - **No secrets in the repo.** `demo-ios/Config.xcconfig` (the ingest key) and
@@ -38,6 +40,9 @@ simulator cannot prove), [docs/push.md](docs/push.md), [docs/demo-app.md](docs/d
 ```bash
 swift test
 xcodebuild -project demo-ios/TradeDemo.xcodeproj -scheme TradeDemo \
+  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+# the demo against the source here rather than the released SDK:
+xcodebuild -workspace demo-ios/TradeDemoLocalSdk.xcworkspace -scheme TradeDemo \
   -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 

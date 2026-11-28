@@ -28,8 +28,25 @@ xcodebuild -project demo-ios/TradeDemo.xcodeproj -scheme TradeDemo \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-The project depends on the SDK at the repository root by path, so an edit to the SDK is picked up
-by the next build. It is generated with [xcodegen](https://github.com/yonaskolb/XcodeGen) from the
+The project depends on the released SDK by URL and version (`from:` in `project.yml`), exactly as a
+customer's app adds it, so it proves what is actually installed; `Package.resolved` in the project
+pins the commit.
+
+To try a change to the SDK before it is released, open `demo-ios/TradeDemoLocalSdk.xcworkspace`
+instead of the project. The workspace holds the repository root as a local package, and Xcode uses a
+local package in place of a remote one with the same identity, so the demo builds against the source
+here and an edit is in the next build:
+
+```bash
+open demo-ios/TradeDemoLocalSdk.xcworkspace
+# or
+xcodebuild -workspace demo-ios/TradeDemoLocalSdk.xcworkspace -scheme TradeDemo \
+  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+```
+
+The identity is the clone's directory name, so this works only while the clone is called
+`funnelbase-ios` (git's default). Xcode's build log says which it used, under "Resolved source
+packages". It is generated with [xcodegen](https://github.com/yonaskolb/XcodeGen) from the
 committed `project.yml`; the generated `.xcodeproj` is committed too, so you do not need xcodegen
 to build. After changing `project.yml`, run `xcodegen generate` in `demo-ios/`.
 

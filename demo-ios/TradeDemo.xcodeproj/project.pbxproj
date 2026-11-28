@@ -92,7 +92,6 @@
 		4C6C6F00A43E2E49F1DEB14D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		55192AE00E5E73C37665F946 /* TradeDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeDemoApp.swift; sourceTree = "<group>"; };
 		561780078010053CAEF1687D /* Lorem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorem.swift; sourceTree = "<group>"; };
-		569F0408F380D23D01C6140A /* funnelbase-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "funnelbase-ios"; path = ..; sourceTree = SOURCE_ROOT; };
 		5A6BB47A01FDE88258BFF035 /* Events.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Events.swift; sourceTree = "<group>"; };
 		62A58072C487478CB0C8411B /* TradeDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TradeDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		632F3F3CFBE3D67E2826D523 /* Screens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens.swift; sourceTree = "<group>"; };
@@ -128,7 +127,7 @@
 		E69E27513FA122BF44C59222 /* Instruments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Instruments.swift; sourceTree = "<group>"; };
 		EF18BF2B99B78A843B7903A1 /* TradeDemo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TradeDemo.entitlements; sourceTree = "<group>"; };
 		F86A45A332AD26D8020EDBEE /* Navigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigator.swift; sourceTree = "<group>"; };
-		"TEMP_5946BF9F-C3ED-4763-9B51-361674206C0F" /* Build.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Build.xcconfig; sourceTree = "<group>"; };
+		"TEMP_172AE446-53B4-431B-BE1B-C9733B9EB77A" /* Build.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Build.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -286,20 +285,11 @@
 		88B9346A615DC35AB51EC76B = {
 			isa = PBXGroup;
 			children = (
-				89F94958D03CC45A653025C6 /* Packages */,
 				04F2D63D2C2989DB37C86C28 /* TradeDemo */,
 				12B3EBFF9833B09987A2E3E5 /* TradeDemoNotificationService */,
 				B18DFF87348344C57DFBEEB4 /* TradeDemoTests */,
 				0CC084C2D1E70A95462A9EE2 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		89F94958D03CC45A653025C6 /* Packages */ = {
-			isa = PBXGroup;
-			children = (
-				569F0408F380D23D01C6140A /* funnelbase-ios */,
-			);
-			name = Packages;
 			sourceTree = "<group>";
 		};
 		97FC0BDE323850E9DD7B31F1 /* Orders */ = {
@@ -371,10 +361,10 @@
 			path = Push;
 			sourceTree = "<group>";
 		};
-		"TEMP_74D398FF-3CA8-4940-BB83-95595DEA5F56" /* demo-ios */ = {
+		"TEMP_444EFD68-49F0-47C3-B7A5-25F22235F928" /* demo-ios */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_5946BF9F-C3ED-4763-9B51-361674206C0F" /* Build.xcconfig */,
+				"TEMP_172AE446-53B4-431B-BE1B-C9733B9EB77A" /* Build.xcconfig */,
 			);
 			path = "demo-ios";
 			sourceTree = "<group>";
@@ -471,7 +461,7 @@
 			mainGroup = 88B9346A615DC35AB51EC76B;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				8563B9FBFE39BAA29AC54729 /* XCLocalSwiftPackageReference ".." */,
+				74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
@@ -579,7 +569,7 @@
 		};
 		16326C723B4691CAA7EB8F7D /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_5946BF9F-C3ED-4763-9B51-361674206C0F" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_172AE446-53B4-431B-BE1B-C9733B9EB77A" /* Build.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -734,7 +724,7 @@
 		};
 		839EECD46C7B648C76D54A6F /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_5946BF9F-C3ED-4763-9B51-361674206C0F" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_172AE446-53B4-431B-BE1B-C9733B9EB77A" /* Build.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -836,20 +826,26 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		8563B9FBFE39BAA29AC54729 /* XCLocalSwiftPackageReference ".." */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ..;
+/* Begin XCRemoteSwiftPackageReference section */
+		74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Funnelbase/funnelbase-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.3.0;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		11E5473799960B287F7F4412 /* Funnelbase */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */;
 			productName = Funnelbase;
 		};
 		B2FA8F19DDAFCAF29610541F /* FunnelbaseNotificationService */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */;
 			productName = FunnelbaseNotificationService;
 		};
 /* End XCSwiftPackageProductDependency section */
