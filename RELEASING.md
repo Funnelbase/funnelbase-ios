@@ -20,5 +20,9 @@ tag. There is nothing to upload and no registry account.
 
 No repository secrets are needed: the workflow uses the default `GITHUB_TOKEN`.
 
+The demo depends on the released SDK: after the tag, raise `from:` in `demo-ios/project.yml`, run
+`xcodegen generate` in `demo-ios/`, build once so `Package.resolved` moves to the new version, and
+merge that as a pull request of its own.
+
 The Flutter plugin ([funnelbase-flutter](https://github.com/Funnelbase/funnelbase-flutter)) depends
 on this package by version, so a release it needs comes first, then the plugin's.

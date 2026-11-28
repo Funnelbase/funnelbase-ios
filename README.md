@@ -105,7 +105,8 @@ Analytics.topics.set("price_alerts", subscribed: false)
 
 ## The demo app
 
-`demo-ios/` is a SwiftUI trading app that uses the SDK from this repository by path. Copy
+`demo-ios/` is a SwiftUI trading app that uses the released SDK, by URL, as an app would
+(`TradeDemoLocalSdk.xcworkspace` builds it against the source here instead). Copy
 `demo-ios/Config.example.xcconfig` to `Config.xcconfig`, add an ingest key, and open
 `demo-ios/TradeDemo.xcodeproj`. See [docs/demo-app.md](docs/demo-app.md).
 
