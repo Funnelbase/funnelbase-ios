@@ -2,8 +2,9 @@
 
 The Funnelbase iOS SDK, a Swift package at the repository root (Swift Package Manager installs a
 package only from a repository whose root holds `Package.swift`): `FunnelbaseCore` (Foundation
-only), `Funnelbase` (what an app links) and `FunnelbaseNotificationService` (what a notification
-service extension links), plus `demo-ios`, a SwiftUI trading app that proves them on a device.
+only), `Funnelbase` (what an app links), `FunnelbaseNotificationService` (what a notification
+service extension links) and `FunnelbaseObjC` (the `@objc` facade over `Funnelbase` for callers
+that cannot use Swift, Kotlin/Native first; it forwards and keeps no state), plus `demo-ios`, a SwiftUI trading app that proves them on a device.
 Released by git tag. Public repository, Apache 2.0.
 
 Read before changing an area: [docs/event-contract.md](docs/event-contract.md) (what goes on the

@@ -12,6 +12,7 @@ A Swift package with no dependencies, at the root of this repository, deployment
 |---|---|---|
 | `Funnelbase` | the app | the `Analytics` facade, the client, push registration and tap reporting |
 | `FunnelbaseNotificationService` | the notification service extension | `AnalyticsNotificationService`, the base class that enriches an arriving push and reports the receipt |
+| `FunnelbaseObjC` | code that cannot use Swift (Kotlin/Native, Objective-C) | the same SDK behind `@objc` classes that forward to `Funnelbase`; see [below](#callers-that-cannot-use-swift) |
 
 Both are thin layers over an internal `FunnelbaseCore` target, which is Foundation only. That
 split is what lets `swift test` run the whole of the contract on a Mac, with no simulator: the
@@ -144,6 +145,56 @@ pending until the server agrees or the person signs out.
 
 iOS has nothing like Android's notification channels, so the token's `status` stays the
 authorization alone.
+
+## Callers that cannot use Swift
+
+`Analytics` is a Swift enum taking Swift dictionaries and a Swift struct, none of which
+Objective-C can see, and Kotlin/Native reaches Apple code only through Objective-C. `FunnelbaseObjC`
+is the SDK for those callers: a Kotlin Multiplatform library, or an Objective-C app. A Swift app
+should not link it.
+
+| Swift | Through the facade |
+|---|---|
+| `AnalyticsConfig` | `FunnelbaseConfig`: the key and the endpoint in the initializer, the rest as properties with the same defaults |
+| `Analytics.initialize`, `track`, `screen`, `identify`, `flush`, `reset` | `FunnelbaseAnalytics`, class methods of the same names |
+| a `[String: Any?]` of properties or traits | `FunnelbaseValues` |
+| `Analytics.push` | `FunnelbasePush`; `PushPayload` and `PushButton` arrive as `FunnelbasePushPayload` and `FunnelbasePushButton` |
+| `Analytics.topics` | `FunnelbaseTopics`; a `TopicChoice` arrives as `FunnelbaseTopicChoice`, a failure as an `NSError` in `FunnelbaseTopics.errorDomain` |
+
+```objc
+@import FunnelbaseObjC;
+
+FunnelbaseConfig *config = [[FunnelbaseConfig alloc] initWithApiKey:key endpoint:@"https://ingest.funnel-base.com"];
+config.appGroup = @"group.com.example.app";
+[FunnelbaseAnalytics initializeWithConfig:config];
+
+FunnelbaseValues *properties = [FunnelbaseValues new];
+[properties setString:@"AAPL" forKey:@"symbol"];
+[FunnelbaseAnalytics track:@"instrument_viewed" properties:properties];
+```
+
+Three things about it are deliberate.
+
+**It forwards and keeps nothing.** There is one SDK in the process. An app whose Swift shell calls
+`Analytics` and whose shared code calls `FunnelbaseAnalytics` has one identity, one session and one
+queue, and either may initialize it.
+
+**Values are set by type.** Seen from Objective-C every number and every boolean is an `NSNumber`,
+and the Swift API tells them apart by casting. Handed a plain dictionary from Kotlin/Native it
+reads an integer `1` and a double `1.0` as `true`. So `FunnelbaseValues` has a setter per type
+(`setString`, `setInteger`, `setDouble`, `setBool`, `setDay` for a calendar day, `setMoment` for an
+exact moment, by `NSDate` or by milliseconds since 1970), and each value reaches the Swift API as
+the Swift type that goes out that way. `FacadeParityTests` makes the same calls both ways and
+compares what is queued.
+
+**The notification center's delegate is offered, not imposed.** Shared Kotlin code cannot be a
+`UNUserNotificationCenterDelegate` early enough to hear the tap that launched the app.
+`FunnelbasePush.installNotificationDelegate()`, called while the app launches, installs one that
+answers our pushes (the tap through `Analytics.push.handle(response:)`, so the open is reported and
+the tap handler called; a foreground push shown as a banner) and passes everything else to the
+delegate it replaced, or to the app delegate when that is one. An app that is its own delegate
+skips it and calls `FunnelbasePush.handleResponse:` instead. The tap handler has to be set before
+the tap is delivered: nothing here holds a tap for a handler that arrives later.
 
 ## What a simulator can and cannot prove
 

@@ -96,6 +96,12 @@ let topics = try await Analytics.topics.fetch()   // the app's topics and this p
 Analytics.topics.set("price_alerts", subscribed: false)
 ```
 
+## Kotlin Multiplatform and Objective-C
+
+The package's third product, `FunnelbaseObjC`, is the same SDK for code that cannot use Swift:
+`FunnelbaseAnalytics`, `FunnelbasePush` and `FunnelbaseTopics` forward to the Swift API. A Swift
+app does not need it. See [docs/sdk-ios.md](docs/sdk-ios.md#callers-that-cannot-use-swift).
+
 ## Documentation
 
 - [docs/sdk-ios.md](docs/sdk-ios.md) — the package, the app group, push end to end, dates, topics
