@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- A third product, `FunnelbaseObjC`, for callers that cannot use Swift: Kotlin/Native first,
+  Objective-C too. `FunnelbaseAnalytics`, `FunnelbasePush` and `FunnelbaseTopics` forward to
+  `Analytics`, `Analytics.push` and `Analytics.topics` and keep no state, so Swift code and
+  non-Swift code in one app act on the same SDK. Properties and traits are built with
+  `FunnelbaseValues`, one setter per type, because a number and a boolean cannot be told apart once
+  they have crossed into Objective-C. `FunnelbasePush.installNotificationDelegate` offers a
+  notification center delegate for an app whose shared code cannot be one. A Swift app has no use
+  for the product, and nothing in `Funnelbase` or on the wire changed.
+
 ## 0.3.0
 
 - A push token registration counts as sent only once an upload carrying its `$push_token` is
