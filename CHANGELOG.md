@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - A third product, `FunnelbaseObjC`, for callers that cannot use Swift: Kotlin/Native first,
   Objective-C too. `FunnelbaseAnalytics`, `FunnelbasePush` and `FunnelbaseTopics` forward to
